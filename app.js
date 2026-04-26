@@ -48,6 +48,16 @@ document.addEventListener('DOMContentLoaded', () => {
         // Update new valid ticket elements
         const dateEl = document.getElementById('ticket-datetime');
         if (dateEl) dateEl.textContent = `${day}-${month}-${year} ${hours}:${minutes}:${seconds}`;
+        const notifDateEl = document.getElementById('notif-date');
+        if (notifDateEl) {
+            notifDateEl.textContent = `${year}-${monthNumeric}-${day}`;
+        }
+
+        // 3. Update the Message Date (YYYY.MM.DD format)
+        const notifMsgEl = document.getElementById('notif-message-date');
+        if (notifMsgEl) {
+            notifMsgEl.textContent = `${year}.${monthNumeric}.${day}`;
+        }
     }
 
     // Auth logic
@@ -56,7 +66,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const pass = document.getElementById('login-pass').value.trim();
 
         // Exact user validation requested
-        if (id === '192372048') {
+        if (id === '192324150') {
             localStorage.setItem('isLoggedIn', 'true');
             document.getElementById('login-screen').style.display = 'none';
             document.querySelector('.app-header').style.visibility = 'visible';
@@ -66,7 +76,7 @@ document.addEventListener('DOMContentLoaded', () => {
             // Go to home tab after successful login
             window.switchTab('tab-home');
         } else {
-            alert('Invalid Staff ID / Student ID. Only 192372048 is registered currently.');
+            alert('Invalid Staff ID / Student ID. Only 192324150 is registered currently.');
         }
     };
 

@@ -68,10 +68,9 @@
     <div class="menu-panel">
       <button class="close-btn" onclick="toggleMenu()"><i class="fa fa-times" style="font-weight: 300;"></i></button>
       <div class="menu-list">
-        <div class="menu-item" onclick="toggleMenu(); switchTab('tab-home')">
-          <i class="fa-regular fa-address-card menu-icon"></i>
-          <span>Pass Details</span>
-          <i class="fa fa-caret-down dropdown-icon"></i>
+        <div class="menu-item" onclick="toggleMenu(); switchTab('tab-payment')">
+          <i class="fa-regular fa-credit-card menu-icon"></i>
+          <span>Payment Status</span>
         </div>
         <div class="menu-item" onclick="toggleMenu()">
           <i class="fa-regular fa-bell menu-icon"></i>
@@ -108,21 +107,21 @@
       <div class="ticket-body">
         <div class="avatar-container">
           <!-- Using the original pass photo as requested -->
-          <img src="https://c.animaapp.com/lg0au8RQ/img/screenshot-2025-07-11-at-8-27-41-pm-1@2x.png"
-            class="profile-pic" alt="Avatar" />
+          <img src="https://lh3.googleusercontent.com/d/1SlC0pnhfuL9sGSeJsgoNZM2uIhp7972K" class="profile-pic"
+            alt="Avatar" />
         </div>
         <div class="qr-container">
-          <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=192412617" class="qr-code"
+          <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&amp;data=192324150" class="qr-code"
             alt="QR Code" />
         </div>
 
-        <h2 class="user-name">Kumaran S</h2>
-        <h3 class="user-id">192372048</h3>
+        <h2 class="user-name">Sanjay Kumar S</h2>
+        <h3 class="user-id">192324150</h3>
       </div>
 
       <!-- Green Footer Block -->
       <div class="route-banner">
-        PUZHAL CAMP II 7B
+        REDHILLS 7
       </div>
     </div>
 
@@ -134,7 +133,7 @@
 
           <div class="profile-avatar-wrapper">
             <!-- Using the same photo as the pass -->
-            <img src="https://c.animaapp.com/lg0au8RQ/img/screenshot-2025-07-11-at-8-27-41-pm-1@2x.png"
+            <img src="https://lh3.googleusercontent.com/d/1SlC0pnhfuL9sGSeJsgoNZM2uIhp7972K"
               class="profile-avatar-circle" id="profile-img-preview" alt="Avatar" />
           </div>
 
@@ -142,12 +141,12 @@
             <tr>
               <td class="label">Name</td>
               <td class="separator">:</td>
-              <td class="value">Kumaran S</td>
+              <td class="value">Sanjay Kumar S</td>
             </tr>
             <tr>
               <td class="label">User Id</td>
               <td class="separator">:</td>
-              <td class="value">192372048</td>
+              <td class="value">192324150</td>
             </tr>
             <tr>
               <td class="label">Institution</td>
@@ -157,12 +156,12 @@
             <tr>
               <td class="label">Bus Route</td>
               <td class="separator">:</td>
-              <td class="value">PUZHAL CAMP 7B</td>
+              <td class="value">REDHILLS 7</td>
             </tr>
             <tr>
               <td class="label">Boarding Point</td>
               <td class="separator">:</td>
-              <td class="value">Pudur</td>
+              <td class="value">Puzhal</td>
             </tr>
             <tr>
               <td class="label">Destination</td>
@@ -237,8 +236,47 @@
       <div class="notification-card-wrapper">
         <div class="watermark-notification"></div>
         <div class="notification-card">
-          <div class="notif-row"><strong>Date:</strong> 2026-02-17</div>
-          <div class="notif-row"><strong>Message:</strong> 2026.02.18 Pickup schedule</div>
+          <div class="notif-row"><strong>Date:</strong><span id="notif-date">2026-04-26</span></div>
+          <div class="notif-row"><strong>Message:</strong><span id="notif-message-date">2026.04.26</span> Pickup
+            schedule</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-payment" class="tab-view">
+      <div class="bus-detail" style="padding: 20px;">
+        <h3 style="text-align: center; color: #418bed; font-size: 18px; margin-bottom: 20px;">Payment Status</h3>
+        <div style="overflow-x: auto; background: white; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+          <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
+            <thead>
+              <tr style="background: #418bed; color: white; text-align: left;">
+                <th style="padding: 10px; border: 1px solid #ddd;">Id</th>
+                <th style="padding: 10px; border: 1px solid #ddd;">User Id</th>
+                <th style="padding: 10px; border: 1px solid #ddd;">Bus Route</th>
+                <th style="padding: 10px; border: 1px solid #ddd;">Payment</th>
+                <th style="padding: 10px; border: 1px solid #ddd;">Admin Approval</th>
+                <th style="padding: 10px; border: 1px solid #ddd;">Date</th>
+                <th style="padding: 10px; border: 1px solid #ddd;">Receipt</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="padding: 10px; border: 1px solid #ddd;">1</td>
+                <td style="padding: 10px; border: 1px solid #ddd;">192324150</td>
+                <td style="padding: 10px; border: 1px solid #ddd;">REDHILLS 7</td>
+                <td style="padding: 10px; border: 1px solid #ddd;"><span
+                    style="color: green; font-weight: bold;">Success</span></td>
+                <td style="padding: 10px; border: 1px solid #ddd;">Accepted</td>
+                <td style="padding: 10px; border: 1px solid #ddd;">2025-06-10</td>
+                <td style="padding: 10px; border: 1px solid #ddd;">
+                  <button onclick="alert('Generating Receipt PDF...')"
+                    style="background: none; border: none; color: #418bed; cursor: pointer; text-decoration: underline;">
+                    <i class="fa fa-print"></i> Print
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </div>
     </div>
