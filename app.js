@@ -66,7 +66,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const pass = document.getElementById('login-pass').value.trim();
 
         // Exact user validation requested
-        if (id === '192324150') {
+        if (id === '192413030') {
             localStorage.setItem('isLoggedIn', 'true');
             document.getElementById('login-screen').style.display = 'none';
             document.querySelector('.app-header').style.visibility = 'visible';
@@ -76,7 +76,7 @@ document.addEventListener('DOMContentLoaded', () => {
             // Go to home tab after successful login
             window.switchTab('tab-home');
         } else {
-            alert('Invalid Staff ID / Student ID. Only 192324150 is registered currently.');
+            alert('Invalid Staff ID / Student ID. Only 192413030 is registered currently.');
         }
     };
 
